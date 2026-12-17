@@ -1,4 +1,4 @@
-"""Esquemas Pydantic para entrada, análise multimodal e relatório técnico de IHM."""
+"""Esquemas Pydantic para entrada, análise multimodal e relatório técnico de IHC."""
 
 from __future__ import annotations
 

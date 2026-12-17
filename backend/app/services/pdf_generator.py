@@ -48,7 +48,7 @@ def _add_page_chrome(canvas, doc) -> None:
     canvas.saveState()
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(TEXT_MUTED)
-    canvas.drawString(2 * cm, 1.3 * cm, "Relatório Técnico de Avaliação de Usabilidade — IHM")
+    canvas.drawString(2 * cm, 1.3 * cm, "Relatório Técnico de Avaliação de Usabilidade — IHC")
     canvas.drawRightString(A4[0] - 2 * cm, 1.3 * cm, f"Página {doc.page}")
     canvas.restoreState()
 
@@ -64,7 +64,7 @@ def generate_report_pdf(report: UsabilityReport) -> bytes:
         topMargin=2 * cm,
         bottomMargin=2 * cm,
         title=f"Avaliação de Usabilidade - {report.identification.site_name}",
-        author="Sistema Inteligente de Avaliação de Usabilidade (IHM)",
+        author="Sistema Inteligente de Avaliação de Usabilidade (IHC)",
     )
 
     base = getSampleStyleSheet()
@@ -145,7 +145,7 @@ def generate_report_pdf(report: UsabilityReport) -> bytes:
     story.append(_p("Relatório Técnico de Avaliação de Usabilidade e UX", title_style))
     story.append(
         _p(
-            "Avaliação Heurística, Psicologia das Cores e Ergonomia Física e Cognitiva em Interação Homem-Máquina (IHM)",
+            "Avaliação Heurística, Psicologia das Cores e Ergonomia Física e Cognitiva em Interação Homem-Máquina (IHC)",
             subtitle_style,
         )
     )

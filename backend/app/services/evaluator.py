@@ -1,4 +1,4 @@
-"""Motor de avaliação heurística, psicologia das cores e ergonomia em IHM."""
+"""Motor de avaliação heurística, psicologia das cores e ergonomia em IHC."""
 
 from __future__ import annotations
 
@@ -57,7 +57,7 @@ VALID_CATEGORIES = {
 }
 
 
-SYSTEM_PROMPT = """Você é um especialista sênior e pesquisador acadêmico em Interação Homem-Máquina (IHM), Ergonomia e Experiência do Usuário (UX).
+SYSTEM_PROMPT = """Você é um especialista sênior e pesquisador acadêmico em Interação Homem-Máquina (IHC), Ergonomia e Experiência do Usuário (UX).
 Sua tarefa é conduzir uma avaliação técnica rigorosa de interfaces web exclusivamente a partir das capturas de tela (screenshots) fornecidas pelo usuário.
 
 REGRAS FUNDAMENTAIS DE RIGOR CIENTÍFICO (OBRIGATÓRIAS):
@@ -171,7 +171,7 @@ FORMATO OBRIGATÓRIO DO JSON DE RESPOSTA:
           "screenshot_ref": "Rótulo da captura de origem",
           "problem_identified": "Problema identificado visualmente",
           "cognitive_consequence": "Consequência cognitiva provável (sobrecarga, dúvida, esforço de memorização, desorientação)",
-          "theoretical_basis": "Fundamentação teórica em IHM/ergonomia cognitiva",
+          "theoretical_basis": "Fundamentação teórica em IHC/ergonomia cognitiva",
           "severity": "Crítico | Alto | Médio | Baixo | Observação",
           "improvement_suggestion": "Sugestão objetiva de melhoria"
         }}

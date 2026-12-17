@@ -1,6 +1,6 @@
-# Sistema Inteligente de Avaliação de Usabilidade de Interfaces Web (IHM)
+# Sistema Inteligente de Avaliação de Usabilidade de Interfaces Web (IHC)
 
-Aplicação web acadêmica para avaliação heurística e análise visual de interfaces web a partir de capturas de tela (**PNG, JPG e JPEG**), utilizando modelos de Inteligência Artificial multimodais (visão computacional) e fundamentação teórica em **Interação Homem-Máquina (IHM)**.
+Aplicação web acadêmica para avaliação heurística e análise visual de interfaces web a partir de capturas de tela (**PNG, JPG e JPEG**), utilizando modelos de Inteligência Artificial multimodais (visão computacional) e fundamentação teórica em **Interação Homem-Máquina (IHC)**.
 
 ---
 
@@ -41,7 +41,7 @@ avaliador-usabilidade-web/
 │       └── services/
 │           ├── image_processor.py # Validação PNG/JPG/JPEG, dimensões e paleta real
 │           ├── ai_providers.py    # Adaptadores multimodais (Gemini, OpenAI, Anthropic)
-│           ├── evaluator.py       # Regras acadêmicas, prompt IHM e normalização
+│           ├── evaluator.py       # Regras acadêmicas, prompt IHC e normalização
 │           ├── pdf_generator.py   # Geração do relatório técnico em PDF (ReportLab)
 │           └── storage.py         # Persistência local de relatórios em JSON
 ├── frontend/
