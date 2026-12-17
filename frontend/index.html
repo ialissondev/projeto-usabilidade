@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IHM Lens — Sistema Inteligente de Avaliação de Usabilidade Web</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">IHM</div>
+        <div>
+          <span class="brand-title">Avaliador de Usabilidade Web</span>
+          <span class="brand-subtitle">Heurísticas de Nielsen • Psicologia das Cores • Ergonomia</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div id="aiStatusPill" class="status-pill status-loading" aria-live="polite">
+          Verificando provedor de IA...
+        </div>
+        <button id="btnHeaderNewEval" type="button" class="btn btn-secondary btn-sm hidden">
+          Nova Avaliação
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Alerta de configuração caso nenhuma chave esteja no .env -->
+    <section id="configAlert" class="alert alert-warning hidden" role="alert">
+      <div>
+        <strong>Configuração de IA necessária no backend:</strong>
+        <span id="configAlertMessage"></span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VISÃO 1: APRESENTAÇÃO + UPLOAD + GALERIA                          -->
+    <!-- ================================================================== -->
+    <section id="uploadView" class="view-section">
+      <!-- Apresentação do Sistema -->
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="academic-tag">Ferramenta Acadêmica de Interação Homem-Máquina (IHM)</span>
+          <h1>Avaliação Inteligente de Usabilidade e Experiência do Usuário por Capturas de Tela</h1>
+          <p class="hero-lead">
+            Envie screenshots de uma ou múltiplas páginas de um site para gerar um relatório técnico
+            fundamentado em evidências visuais observáveis, analisado sob três pilares teóricos da IHM.
+          </p>
+        </div>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h2>10 Heurísticas de Nielsen</h2>
+            <p>
+              Diagnóstico sistemático de status, correspondência com o mundo real, controle,
+              consistência, prevenção de erros, reconhecimento, eficiência, minimalismo, recuperação e ajuda.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h2>Psicologia das Cores</h2>
+            <p>
+              Análise contextual de harmonia cromática, contraste, legibilidade, destaque de ações
+              principais, coerência funcional, percepção visual e diretrizes WCAG 2.2.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h2>Ergonomia Física e Cognitiva</h2>
+            <p>
+              Avaliação de áreas clicáveis, espaçamento, affordance, adaptação móvel, carga cognitiva,
+              hierarquia visual, clareza de rótulos e complexidade informacional.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Formulário e Área de Upload -->
+      <div class="card upload-panel">
+        <div class="section-header">
+          <div>
+            <h2>1. Configuração e Envio de Capturas de Tela</h2>
+            <p class="muted">
+              Selecione imagens nos formatos <strong>PNG, JPG ou JPEG</strong>. Você pode enviar várias páginas
+              do mesmo site para avaliar também a consistência visual entre elas.
+            </p>
+          </div>
+          <span id="uploadLimitsLabel" class="limit-badge">Até 10 imagens • máx. 10 MB cada</span>
+        </div>
+
+        <div class="meta-inputs-grid">
+          <div class="form-field">
+            <label for="siteNameInput">Nome do site ou sistema (opcional)</label>
+            <input
+              id="siteNameInput"
+              type="text"
+              maxlength="120"
+              placeholder="Ex.: Portal Acadêmico, Loja Exemplo, Sistema SIGAA..."
+            />
+          </div>
+          <div class="form-field">
+            <label for="contextInput">Contexto de uso / público-alvo (opcional)</label>
+            <input
+              id="contextInput"
+              type="text"
+              maxlength="300"
+              placeholder="Ex.: E-commerce voltado ao público jovem; sistema bancário corporativo..."
+            />
+          </div>
+        </div>
+
+        <!-- Zona Drag & Drop -->
+        <div
+          id="dropZone"
+          class="drop-zone"
+          tabindex="0"
+          role="button"
+          aria-label="Área para arrastar ou selecionar capturas de tela"
+        >
+          <input
+            id="fileInput"
+            type="file"
+            accept=".png,.jpg,.jpeg,image/png,image/jpeg"
+            multiple
+            class="sr-only"
+          />
+          <div class="drop-icon" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+          <p class="drop-title">Arraste e solte as capturas de tela aqui</p>
+          <p class="drop-subtitle">ou clique para selecionar arquivos PNG, JPG ou JPEG do seu computador</p>
+          <button id="btnSelectFiles" type="button" class="btn btn-outline">
+            Selecionar Imagens
+          </button>
+        </div>
+
+        <div id="uploadErrorBox" class="alert alert-error hidden" role="alert"></div>
+
+        <!-- Galeria de imagens selecionadas -->
+        <div id="gallerySection" class="gallery-section hidden">
+          <div class="gallery-header">
+            <h3>2. Galeria de Telas Selecionadas (<span id="selectedCount">0</span>)</h3>
+            <button id="btnClearImages" type="button" class="btn btn-text-danger">
+              Remover todas
+            </button>
+          </div>
+          <p class="muted small-text">
+            Identifique cada tela e escolha o tipo de página correspondente para enriquecer o diagnóstico comparativo.
+          </p>
+          <div id="galleryGrid" class="gallery-grid"></div>
+        </div>
+
+        <div class="action-bar">
+          <div class="methodology-note">
+            <strong>Rigor científico:</strong> Apenas problemas sustentados por evidências visuais serão
+            confirmados; aspectos dependentes de interação dinâmica serão sinalizados como inconclusivos.
+          </div>
+          <button id="btnStartAnalysis" type="button" class="btn btn-primary btn-lg" disabled>
+            Iniciar Avaliação de Usabilidade
+          </button>
+        </div>
+      </div>
+
+      <!-- Base Acadêmica -->
+      <div class="card references-preview">
+        <h3>Referencial Teórico Adotado</h3>
+        <ul class="ref-list">
+          <li>NIELSEN, Jakob. <em>Usability Engineering</em>. Academic Press, 1993.</li>
+          <li>NIELSEN, Jakob. <em>10 Usability Heuristics for User Interface Design</em>. Nielsen Norman Group.</li>
+          <li>ISO 9241-11:2018. <em>Ergonomics of human-system interaction — Usability: Definitions and concepts</em>.</li>
+          <li>ISO 9241-210:2019. <em>Ergonomics of human-system interaction — Human-centred design for interactive systems</em>.</li>
+          <li>W3C. <em>Web Content Accessibility Guidelines (WCAG) 2.2</em>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VISÃO 2: INDICADOR DE PROGRESSO                                    -->
+    <!-- ================================================================== -->
+    <section id="progressView" class="view-section hidden" aria-live="polite">
+      <div class="card progress-card">
+        <div class="spinner-ring" aria-hidden="true"></div>
+        <h2>Analisando Interfaces com Visão Computacional...</h2>
+        <p id="progressSubtitle" class="muted">
+          Preparando capturas de tela e iniciando a inspeção visual.
+        </p>
+
+        <div class="progress-track">
+          <div id="progressBarFill" class="progress-bar-fill" style="width: 15%"></div>
+        </div>
+
+        <ol class="progress-steps" id="progressStepsList">
+          <li data-step="1" class="active">Validação de formatos, dimensões e paleta cromática</li>
+          <li data-step="2">Inspeção visual das 10 Heurísticas de Nielsen entre telas</li>
+          <li data-step="3">Avaliação de Psicologia das Cores e Ergonomia Física/Cognitiva</li>
+          <li data-step="4">Classificação de gravidade e compilação do relatório acadêmico</li>
+        </ol>
+
+        <p class="elapsed-label">Tempo decorrido: <span id="elapsedTimer">0s</span></p>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VISÃO 3: RESULTADOS E RELATÓRIO TÉCNICO                            -->
+    <!-- ================================================================== -->
+    <section id="reportView" class="view-section hidden">
+      <!-- Barra superior de ações do relatório -->
+      <div class="report-toolbar card">
+        <div>
+          <span class="academic-tag">Relatório Técnico Gerado</span>
+          <h1 id="reportMainTitle" class="report-title">Avaliação de Usabilidade</h1>
+          <p id="reportMetaLine" class="muted"></p>
+        </div>
+        <div class="toolbar-buttons">
+          <button id="btnDownloadPdf" type="button" class="btn btn-primary">
+            Baixar Relatório em PDF
+          </button>
+          <button id="btnExportJson" type="button" class="btn btn-outline">
+            Exportar JSON
+          </button>
+          <button id="btnNewEvaluation" type="button" class="btn btn-secondary">
+            Nova Avaliação
+          </button>
+        </div>
+      </div>
+
+      <!-- Navegação rápida por seções -->
+      <nav class="section-nav" aria-label="Seções do relatório">
+        <a href="#sec-resumo">Resumo Executivo</a>
+        <a href="#sec-nielsen">10 Heurísticas de Nielsen</a>
+        <a href="#sec-cores">Psicologia das Cores</a>
+        <a href="#sec-ergonomia">Ergonomia Física e Cognitiva</a>
+        <a href="#sec-problemas">Problemas Identificados</a>
+        <a href="#sec-recomendacoes">Recomendações</a>
+        <a href="#sec-conclusao">Conclusão e Referências</a>
+      </nav>
+
+      <!-- Container dinâmico preenchido por reportRenderer.js -->
+      <div id="reportContainer"></div>
+    </section>
+  </main>
+
+  <!-- Modal Lightbox para ampliar capturas -->
+  <div id="imageModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">Visualização da Captura</h3>
+        <button id="btnCloseModal" type="button" class="btn btn-secondary btn-sm">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImage" src="" alt="Captura de tela ampliada" />
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        Sistema Inteligente de Avaliação de Usabilidade de Interfaces Web — Uso Acadêmico em Interação Homem-Máquina (IHM).
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
